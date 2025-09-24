@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Admin-specific styles */
+        body {
+            display: flex;
+            height: 100vh;
+        }
+        .admin-sidebar {
+            width: 250px;
+            background-color: var(--secondary-bg-dark);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color-dark);
+        }
+        body.light-mode .admin-sidebar {
+            background-color: var(--secondary-bg-light);
+            border-right-color: var(--border-color-light);
+        }
+        .admin-sidebar h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .admin-sidebar .nav-link {
+            color: var(--text-color-dark);
+            padding: 15px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        body.light-mode .admin-sidebar .nav-link {
+            color: var(--text-color-light);
+        }
+        .admin-sidebar .nav-link.active,
+        .admin-sidebar .nav-link:hover {
+            background-color: var(--accent-color-dark);
+            color: #000;
+        }
+        body.light-mode .admin-sidebar .nav-link.active,
+        body.light-mode .admin-sidebar .nav-link:hover {
+            background-color: var(--accent-color-light);
+            color: #fff;
+        }
+        .admin-sidebar .logout-btn {
+            margin-top: auto;
+        }
+        .admin-main-content {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        .admin-panel {
+            display: none; /* Hidden by default */
+        }
+        .admin-panel.active {
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid var(--border-color-dark);
+            padding: 12px;
+            text-align: left;
+        }
+        body.light-mode th, body.light-mode td {
+            border-color: var(--border-color-light);
+        }
+        th {
+            background-color: var(--secondary-bg-dark);
+        }
+        body.light-mode th {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+        <h1>Admin Panel</h1>
+        <a class="nav-link active" data-panel="dashboard">Dashboard</a>
+        <a class="nav-link" data-panel="users">User Management</a>
+        <a class="nav-link" data-panel="plans">Plan Management</a>
+        <a class="nav-link" data-panel="offers">Offer Management</a>
+        <a class="nav-link" data-panel="revenue">Revenue</a>
+        <a class="nav-link logout-btn" id="admin-logout-btn">Logout</a>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main-content">
+        <!-- Dashboard Panel -->
+        <section id="dashboard-panel" class="admin-panel active">
+            <h2>Dashboard</h2>
+            <p>Overview of site activity.</p>
+            <div style="width: 80%; margin: auto;">
+                <canvas id="revenue-chart"></canvas>
+            </div>
+            <div style="width: 80%; margin: auto; margin-top: 40px;">
+                <canvas id="usage-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- User Management Panel -->
+        <section id="users-panel" class="admin-panel">
+            <h2>User Management</h2>
+            <input type="text" id="user-search" placeholder="Search by email, IP, or device fingerprint...">
+            <table id="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Plan</th>
+                        <th>Expires</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- User data will be populated here -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Plan Management Panel -->
+        <section id="plans-panel" class="admin-panel">
+            <h2>Plan Management</h2>
+            <button id="add-plan-btn">Add New Plan</button>
+            <table id="plans-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Limits (Img/Vid)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Plan data will be populated here -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Offer Management Panel -->
+        <section id="offers-panel" class="admin-panel">
+            <h2>Offer Management</h2>
+            <button id="add-offer-btn">Add New Offer</button>
+            <table id="offers-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Discount %</th>
+                        <th>Dates</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Offer data will be populated here -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Revenue Panel -->
+        <section id="revenue-panel" class="admin-panel">
+            <h2>Revenue Tracking</h2>
+            <p>Displaying all payments received via PayPal.</p>
+            <table id="revenue-table">
+                 <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>User Email</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Revenue data will be populated here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>
+<hr>
+<h3>Explanation in Arabic / الشرح بالعربية</h3>
+<p>
+    <b>admin.html</b>: هذه هي الواجهة الرئيسية للوحة تحكم المدير.
+</p>
+<ul>
+    <li><b>الهيكل الأساسي:</b>
+        <ul>
+            <li>تم استخدام Flexbox لتقسيم الصفحة إلى قسمين رئيسيين: شريط جانبي (sidebar) ومحتوى رئيسي (main content).</li>
+            <li>يتم ربط مكتبة <code>Chart.js</code> في الـ <code>&lt;head&gt;</code> لاستخدامها لاحقاً في عرض الرسوم البيانية.</li>
+            <li>تحتوي على أنماط CSS مخصصة (مضمنة) خاصة بتنسيق لوحة التحكم فقط.</li>
+        </ul>
+    </li>
+    <li><b>الشريط الجانبي (Admin Sidebar):</b>
+        <ul>
+            <li>يحتوي على قائمة تنقل بين الأقسام المختلفة للوحة التحكم (لوحة المعلومات، إدارة المستخدمين، الخطط، العروض، الإيرادات).</li>
+            <li>يحتوي على زر لتسجيل الخروج.</li>
+            <li>عند النقر على أي رابط، سيتم عرض القسم المناسب في منطقة المحتوى الرئيسية.</li>
+        </ul>
+    </li>
+    <li><b>منطقة المحتوى الرئيسية (Admin Main Content):</b>
+        <ul>
+            <li>مقسمة إلى عدة أقسام (<code>&lt;section&gt;</code>)، كل قسم يمثل لوحة (panel) خاصة بجزء من الإدارة.</li>
+            <li><b>لوحة المعلومات (Dashboard Panel):</b> ستحتوي على رسوم بيانية للإيرادات والاستخدام باستخدام <code>&lt;canvas&gt;</code>.</li>
+            <li><b>لوحة إدارة المستخدمين:</b> تحتوي على حقل بحث وجدول لعرض المستخدمين وإدارتهم.</li>
+            <li><b>لوحات إدارة الخطط والعروض والإيرادات:</b> تحتوي على جداول وأزرار لإضافة وتعديل البيانات الخاصة بكل قسم.</li>
+            <li>كل اللوحات مخفية بشكل افتراضي (<code>display: none</code>)، وسيتم إظهار اللوحة النشطة فقط عبر JavaScript.</li>
+        </ul>
+    </li>
+    <li><b>الربط بملف JavaScript:</b> في نهاية الصفحة، يتم ربط ملف <code>admin.js</code>، الذي سيكون مسؤولاً عن كل المنطق الديناميكي في لوحة التحكم، بما في ذلك التنقل بين اللوحات، جلب البيانات من الخادم، وعرضها في الجداول والرسوم البيانية.</li>
+</ul>

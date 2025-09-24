@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="logo">
+            <a href="index.html" data-lang="logo_text">3D SaaS</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="logout-btn" data-lang="logout">Logout</a>
+            <button id="theme-switcher">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-container">
+        <h1 data-lang="dashboard_title">User Dashboard</h1>
+
+        <div class="dashboard-grid">
+            <!-- Subscription Info Card -->
+            <div class="card" id="subscription-card">
+                <h2 data-lang="subscription_details">Subscription Details</h2>
+                <p><strong data-lang="current_plan">Current Plan:</strong> <span id="plan-name">Loading...</span></p>
+                <p><strong data-lang="expiry_date">Expires on:</strong> <span id="expiry-date">Loading...</span></p>
+                <button id="upgrade-plan-btn" data-lang="upgrade_plan">Upgrade Plan</button>
+            </div>
+
+            <!-- Image Usage Card -->
+            <div class="card" id="image-usage-card">
+                <h2 data-lang="image_credits">Image Credits</h2>
+                <div class="usage-chart" id="image-chart-container">
+                    <!-- A simple progress bar or a chart can go here -->
+                    <p><span id="images-used">0</span> / <span id="images-limit">0</span></p>
+                </div>
+                <p data-lang="credits_used_this_month">credits used this month</p>
+            </div>
+
+            <!-- Video Usage Card -->
+            <div class="card" id="video-usage-card">
+                <h2 data-lang="video_credits">Video Credits</h2>
+                <div class="usage-chart" id="video-chart-container">
+                    <p><span id="videos-used">0</span> / <span id="videos-limit">0</span></p>
+                </div>
+                <p data-lang="credits_used_this_month">credits used this month</p>
+            </div>
+
+            <!-- Account Actions Card -->
+            <div class="card" id="account-actions-card">
+                <h2 data-lang="account_actions">Account Actions</h2>
+                <button id="change-password-btn" data-lang="change_password">Change Password</button>
+                <a href="index.html" class="button-link" data-lang="back_to_editor">Back to Editor</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add specific dashboard CSS overrides if needed -->
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: var(--secondary-bg-dark);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color-dark);
+        }
+        body.light-mode .card {
+            background-color: var(--secondary-bg-light);
+            border-color: var(--border-color-light);
+        }
+        .card h2 {
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color-dark);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        body.light-mode .card h2 {
+            border-color: var(--border-color-light);
+        }
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .usage-chart p {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .card button, .card .button-link {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color-dark);
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+        body.light-mode .card button, body.light-mode .card .button-link {
+            background-color: var(--accent-color-light);
+            color: #fff;
+        }
+    </style>
+
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>
+<hr>
+<h3>Explanation in Arabic / الشرح بالعربية</h3>
+<p>
+    <b>dashboard.html</b>: هذه الصفحة مخصصة لعرض معلومات حساب المستخدم ولوحة التحكم الخاصة به.
+</p>
+<ul>
+    <li><b>الهيكل الأساسي:</b>
+        <ul>
+            <li>تحتوي على نفس شريط التنقل العلوي الموجود في الصفحة الرئيسية، ولكن مع زر "تسجيل الخروج" بدلاً من زر "المستخدم".</li>
+            <li>تربط نفس ملف <code>style.css</code> للحفاظ على تناسق المظهر، مع بعض التعديلات المضمنة الخاصة بتصميم لوحة التحكم.</li>
+        </ul>
+    </li>
+    <li><b>المحتوى الرئيسي (Dashboard Content):</b>
+        <ul>
+            <li><code>dashboard-grid</code>: يتم استخدام CSS Grid لتنظيم المحتوى في شكل بطاقات (Cards) متجاوبة.</li>
+            <li><b>بطاقة تفاصيل الاشتراك:</b> ستعرض اسم الخطة الحالية للمستخدم وتاريخ انتهاء صلاحيتها. تحتوي على زر لترقية الخطة.</li>
+            <li><b>بطاقة استهلاك الصور:</b> ستعرض عدد الصور التي استخدمها المستخدم هذا الشهر مقابل الحد الأقصى المسموح به.</li>
+            <li><b>بطاقة استهلاك الفيديو:</b> نفس بطاقة الصور ولكن لمقاطع الفيديو.</li>
+            <li><b>بطاقة إجراءات الحساب:</b> تحتوي على أزرار لإجراءات هامة مثل "تغيير كلمة المرور" والعودة إلى المحرر الرئيسي.</li>
+        </ul>
+    </li>
+    <li><b>العناصر الديناميكية:</b>
+        <ul>
+            <li>كل المعلومات المعروضة (مثل اسم الخطة، عدد الصور المستخدمة) لها عناصر <code>&lt;span&gt;</code> بمعرفات (IDs) فريدة (مثل <code>#plan-name</code>, <code>#images-used</code>).</li>
+            <li>هذه المعرفات ستُستخدم بواسطة ملف <code>dashboard.js</code> لجلب البيانات من الخادم وتعبئة هذه الحقول ديناميكيًا.</li>
+        </ul>
+    </li>
+    <li><b>الربط بملف JavaScript:</b> في نهاية الصفحة، يتم ربط ملف <code>dashboard.js</code>، الذي سيكون مسؤولاً عن جلب بيانات المستخدم وعرضها في هذه الصفحة.</li>
+</ul>

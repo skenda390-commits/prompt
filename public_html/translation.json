@@ -1,0 +1,109 @@
+{
+  "en": {
+    "logo_text": "3D SaaS",
+    "user": "User",
+    "toggle_theme": "Toggle Theme",
+    "login": "Login",
+    "register": "Register",
+    "subscription_plans": "Plans",
+    "login_title": "Login to Your Account",
+    "login_btn": "Login",
+    "forgot_password": "Forgot Password?",
+    "register_title": "Create a New Account",
+    "register_btn": "Register",
+    "plans_title": "Choose Your Plan",
+    "ads_placeholder": "Advertisement Area",
+    "duration_label": "Duration (s):",
+    "capture_btn_title": "Capture/Record",
+    "play_btn_title": "Preview Video",
+    "download_btn_title": "Direct Download",
+    "export_notification_processing": "Exporting, please wait...",
+    "export_notification_success": "Export successful!",
+    "export_notification_error": "Export failed. Please try again.",
+    "video_player_title": "Video Player",
+    "download_video_btn": "Download Video",
+    "close_player_btn": "Close",
+    "subscribe_now_message": "Subscribe Now to unlock this feature!",
+    "plan_free": "Free",
+    "plan_monthly_basic": "Monthly Basic",
+    "plan_yearly_basic": "Yearly Basic",
+    "plan_premium_annual": "Premium Annual",
+    "price_free": "Free",
+    "price_monthly": "$5/month",
+    "price_yearly": "$50/year",
+    "price_premium": "$100/year",
+    "features_free": "5 videos, 20 images, 2K resolution, 1 device, with ads",
+    "features_monthly": "250 videos, 1000 images, 4K resolution, 3 devices, no ads",
+    "features_yearly": "250 videos, 1000 images, 4K resolution, 3 devices, no ads",
+    "features_premium": "1000 videos, 5000 images, 8K resolution, 10 devices, no ads",
+    "subscribe_btn": "Subscribe"
+  },
+  "ar": {
+    "logo_text": "برنامج ثلاثي الأبعاد",
+    "user": "المستخدم",
+    "toggle_theme": "تبديل الثيم",
+    "login": "تسجيل الدخول",
+    "register": "تسجيل جديد",
+    "subscription_plans": "الخطط",
+    "login_title": "سجل الدخول إلى حسابك",
+    "login_btn": "دخول",
+    "forgot_password": "هل نسيت كلمة المرور؟",
+    "register_title": "إنشاء حساب جديد",
+    "register_btn": "تسجيل",
+    "plans_title": "اختر خطتك",
+    "ads_placeholder": "منطقة إعلانية",
+    "duration_label": "المدة (ث):",
+    "capture_btn_title": "التقاط/تسجيل",
+    "play_btn_title": "معاينة الفيديو",
+    "download_btn_title": "تنزيل مباشر",
+    "export_notification_processing": "جاري التصدير، يرجى الانتظار...",
+    "export_notification_success": "تم التصدير بنجاح!",
+    "export_notification_error": "فشل التصدير. يرجى المحاولة مرة أخرى.",
+    "video_player_title": "مشغل الفيديو",
+    "download_video_btn": "تنزيل الفيديو",
+    "close_player_btn": "إغلاق",
+    "subscribe_now_message": "اشترك الآن لفتح هذه الميزة!",
+    "plan_free": "مجانية",
+    "plan_monthly_basic": "أساسية شهرية",
+    "plan_yearly_basic": "أساسية سنوية",
+    "plan_premium_annual": "مميزة سنوية",
+    "price_free": "مجاناً",
+    "price_monthly": "$5/شهرياً",
+    "price_yearly": "$50/سنوياً",
+    "price_premium": "$100/سنوياً",
+    "features_free": "5 فيديوهات، 20 صورة، دقة 2K، جهاز واحد، مع إعلانات",
+    "features_monthly": "250 فيديو، 1000 صورة، دقة 4K، 3 أجهزة، بدون إعلانات",
+    "features_yearly": "250 فيديو، 1000 صورة، دقة 4K، 3 أجهزة، بدون إعلانات",
+    "features_premium": "1000 فيديو، 5000 صورة، دقة 8K، 10 أجهزة، بدون إعلانات",
+    "subscribe_btn": "اشترك الآن"
+  }
+}
+<hr>
+<h3>Explanation in Arabic / الشرح بالعربية</h3>
+<p>
+    <b>translation.json</b>: هذا الملف هو نظام إدارة المحتوى الصغير للمشروع، ويحتوي على جميع النصوص المستخدمة في واجهة المستخدم.
+</p>
+<ul>
+    <li><b>بنية JSON:</b> الملف منظم ككائن JSON. يحتوي على كائنين رئيسيين: <code>en</code> للغة الإنجليزية و <code>ar</code> للغة العربية.</li>
+    <li><b>مفاتيح وقيم (Keys and Values):</b>
+        <ul>
+            <li>كل لغة تحتوي على مجموعة من أزواج المفاتيح والقيم.</li>
+            <li><b>المفتاح (Key):</b> هو معرّف فريد للنص (مثل <code>"login_btn"</code>). يتم استخدامه في HTML كـ <code>data-lang="login_btn"</code>.</li>
+            <li><b>القيمة (Value):</b> هي الترجمة الفعلية التي ستظهر للمستخدم (مثل <code>"Login"</code> أو <code>"دخول"</code>).</li>
+        </ul>
+    </li>
+    <li><b>الاستخدام:</b>
+        <ul>
+            <li>سيقوم ملف <code>main.js</code> بتحميل هذا الملف.</li>
+            <li>عندما يختار المستخدم لغة، ستقوم دالة JavaScript بالمرور على جميع عناصر HTML التي تحتوي على السمة <code>data-lang</code>.</li>
+            <li>ستقوم باستبدال النص داخل كل عنصر بالترجمة المناسبة من هذا الملف بناءً على اللغة المحددة والمفتاح الموجود في السمة.</li>
+        </ul>
+    </li>
+    <li><b>المزايا:</b>
+        <ul>
+            <li><b>فصل المحتوى عن الكود:</b> لا حاجة لتغيير ملفات HTML أو JavaScript عند تعديل نص أو إضافة لغة جديدة.</li>
+            <li><b>سهولة الإدارة:</b> يمكن تسليم هذا الملف للمترجمين بسهولة دون الحاجة إلى منحهم الوصول إلى الكود المصدري.</li>
+            <li><b>قابلية التوسع:</b> لإضافة لغة جديدة (مثل الفرنسية)، كل ما عليك هو إضافة كائن جديد <code>"fr"</code> مع ترجماته.</li>
+        </ul>
+    </li>
+</ul>

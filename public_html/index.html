@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Model Viewer & Exporter</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Include Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Include GLTFLoader for loading 3D models -->
+    <script src="https://cdn.jsdelivr.net/npm/three/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- Include OrbitControls for camera manipulation -->
+    <script src="https://cdn.jsdelivr.net/npm/three/examples/js/controls/OrbitControls.js"></script>
+    <!-- Include CCapture.js for video recording -->
+    <script src="https://cdn.jsdelivr.net/npm/ccapture.js-npmfixed/build/CCapture.all.min.js"></script>
+    <!-- Include FingerprintJS for device identification -->
+    <script src="https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/dist/fp.min.js"></script>
+</head>
+<body class="dark-mode">
+
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="logo">
+            <a href="#" data-lang="logo_text">3D SaaS</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="user-btn" data-lang="user">User</a>
+            <button id="theme-switcher" data-lang="toggle_theme">🌙</button>
+            <div class="language-switcher">
+                <button id="lang-en">EN</button>
+                /
+                <button id="lang-ar">AR</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- User Popup Window -->
+    <div id="user-popup" class="user-popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <div class="tabs">
+                    <button class="tab-link active" onclick="openTab(event, 'login-tab')" data-lang="login">Login</button>
+                    <button class="tab-link" onclick="openTab(event, 'register-tab')" data-lang="register">Register</button>
+                    <button class="tab-link" onclick="openTab(event, 'plans-tab')" data-lang="subscription_plans">Plans</button>
+                </div>
+                <button class="close-btn" id="close-popup-btn">&times;</button>
+            </div>
+
+            <!-- Login Tab -->
+            <div id="login-tab" class="tab-content" style="display: block;">
+                <form id="login-form">
+                    <h3 data-lang="login_title">Login to Your Account</h3>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit" data-lang="login_btn">Login</button>
+                    <a href="#" id="forgot-password-link" data-lang="forgot_password">Forgot Password?</a>
+                </form>
+            </div>
+
+            <!-- Register Tab -->
+            <div id="register-tab" class="tab-content">
+                <form id="register-form">
+                    <h3 data-lang="register_title">Create a New Account</h3>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password (min. 8 characters)" required>
+                    <button type="submit" data-lang="register_btn">Register</button>
+                </form>
+            </div>
+
+            <!-- Subscription Plans Tab -->
+            <div id="plans-tab" class="tab-content">
+                <h3 data-lang="plans_title">Choose Your Plan</h3>
+                <div class="plans-container">
+                    <!-- Plans will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Google AdSense for Free Users -->
+        <div id="ads-container" class="ads-container" style="display: none;">
+            <!-- Your AdSense code here -->
+            <p data-lang="ads_placeholder">Advertisement Area</p>
+        </div>
+
+        <!-- 3D Scene Container -->
+        <div id="scene-container"></div>
+
+        <!-- Export Menu -->
+        <div class="bottom-menu media" id="mediaMenu">
+            <select id="export-format">
+                <option value="png">PNG</option>
+                <option value="jpg">JPG</option>
+                <option value="webm">WEBM</option>
+                <option value="mp4">MP4</option>
+            </select>
+            <select id="export-dimensions">
+                <option value="1920x1080">1920x1080 (HD)</option>
+                <option value="1280x720">1280x720 (HD)</option>
+                <option value="1080x1920">1080x1920</option>
+                <option value="1080x1080">1080x1080</option>
+                <option value="1080x1350">1080x1350</option>
+                <option value="1080x566">1080x566</option>
+                <option value="1200x630">1200x630</option>
+                <option value="1600x900">1600x900</option>
+                <option value="1200x627">1200x627</option>
+            </select>
+            <div id="video-duration-container" class="video-duration-container" style="display: none;">
+                <label for="video-duration" data-lang="duration_label">Duration (s):</label>
+                <input type="number" id="video-duration" value="5" min="1" class="w-20 text-center" />
+            </div>
+            <button id="capture-button" class="flex items-center justify-center" title="Capture/Record">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                    <path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z" />
+                </svg>
+            </button>
+            <!-- These buttons will be shown by JS after capture -->
+            <button id="play-button" style="display: none" class="flex items-center justify-center" title="Preview Video">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                    <path d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z" />
+                </svg>
+            </button>
+            <button id="direct-download-button" style="display: none" class="flex items-center justify-center" title="Direct Download">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                    <path d="M240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Zm240-160L280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200Z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Notifications and Modals -->
+        <div id="export-notification" class="export-notification"></div>
+        <div id="video-player-modal" class="video-player-modal">
+            <!-- Video player content will be injected by JS -->
+        </div>
+    </main>
+
+    <!-- Main JavaScript file -->
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+<hr>
+<h3>Explanation in Arabic / الشرح بالعربية</h3>
+<p>
+    <b>index.html</b>: هذه هي الصفحة الرئيسية والأساسية للمشروع.
+</p>
+<ul>
+    <li><b>الهيكل الأساسي (HTML Structure):</b>
+        <ul>
+            <li><code>&lt;!DOCTYPE html&gt;</code>: تعريف المستند كـ HTML5.</li>
+            <li><code>&lt;head&gt;</code>: يحتوي على معلومات الصفحة (meta tags)، عنوان الصفحة (title)، وربط ملفات الأنماط (CSS) والمكتبات الخارجية (JavaScript).</li>
+        </ul>
+    </li>
+    <li><b>المكتبات الخارجية (Libraries):</b>
+        <ul>
+            <li><b>Three.js</b>: المكتبة الأساسية لإنشاء وعرض المشاهد ثلاثية الأبعاد.</li>
+            <li><b>GLTFLoader.js</b>: إضافة لـ Three.js لتحميل نماذج بصيغة glTF.</li>
+            <li><b>OrbitControls.js</b>: إضافة للتحكم في الكاميرا (تدوير، تقريب، تحريك).</li>
+            <li><b>CCapture.js</b>: مكتبة لتسجيل وتصدير الرسوم المتحركة من Canvas كفيديو.</li>
+            <li><b>FingerprintJS</b>: مكتبة لإنشاء "بصمة" فريدة للمتصفح، تستخدم لتحديد الأجهزة.</li>
+        </ul>
+    </li>
+    <li><b>شريط التنقل العلوي (Top Navigation Bar):</b>
+        <ul>
+            <li>يحتوي على شعار الموقع، زر "User" لفتح نافذة تسجيل الدخول، زر لتبديل الثيم (فاتح/داكن)، وأزرار لتبديل اللغة.</li>
+        </ul>
+    </li>
+    <li><b>نافذة المستخدم المنبثقة (User Popup):</b>
+        <ul>
+            <li>نافذة تظهر عند الضغط على زر "User".</li>
+            <li>تحتوي على ثلاثة تبويبات (Tabs): تسجيل الدخول (Login)، تسجيل جديد (Register)، وخطط الاشتراك (Plans).</li>
+            <li>تتضمن نماذج (forms) لإدخال بيانات المستخدم.</li>
+        </ul>
+    </li>
+    <li><b>المحتوى الرئيسي (Main Content):</b>
+        <ul>
+            <li><code>ads-container</code>: حاوية مخصصة لعرض إعلانات Google AdSense، ستكون ظاهرة للمستخدمين في الخطة المجانية فقط.</li>
+            <li><code>scene-container</code>: العنصر الأساسي الذي سيتم عرض المشهد ثلاثي الأبعاد بداخله.</li>
+            <li><code>mediaMenu</code>: قائمة التصدير التي تحتوي على خيارات الصيغة، الأبعاد، مدة الفيديو، وزر بدء الالتقاط/التسجيل.</li>
+        </ul>
+    </li>
+    <li><b>الإشعارات والنوافذ المنبثقة:</b>
+        <ul>
+            <li><code>export-notification</code>: لعرض رسائل للمستخدم (مثل "جاري التصدير...").</li>
+            <li><code>video-player-modal</code>: نافذة منبثقة لعرض الفيديو المسجل قبل تنزيله.</li>
+        </ul>
+    </li>
+    <li><b>ربط ملف JavaScript الرئيسي:</b> في نهاية الملف يتم ربط <code>main.js</code> الذي سيحتوي على كل الكود الخاص بالتفاعل والمنطق في الواجهة الأمامية.</li>
+</ul>

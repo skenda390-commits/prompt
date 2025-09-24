@@ -1,0 +1,355 @@
+/* --- CSS Variables for Theming --- */
+:root {
+    --primary-bg-dark: #121212;
+    --secondary-bg-dark: #1e1e1e;
+    --accent-color-dark: #bb86fc;
+    --text-color-dark: #e0e0e0;
+    --border-color-dark: #333333;
+    --button-bg-dark: #333333;
+    --button-hover-bg-dark: #444444;
+
+    --primary-bg-light: #f5f5f5;
+    --secondary-bg-light: #ffffff;
+    --accent-color-light: #6200ee;
+    --text-color-light: #333333;
+    --border-color-light: #dddddd;
+    --button-bg-light: #e0e0e0;
+    --button-hover-bg-light: #dcdcdc;
+}
+
+/* --- Base Styles --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+body.dark-mode {
+    background-color: var(--primary-bg-dark);
+    color: var(--text-color-dark);
+}
+
+body.light-mode {
+    background-color: var(--primary-bg-light);
+    color: var(--text-color-light);
+}
+
+a {
+    color: var(--accent-color-dark);
+    text-decoration: none;
+}
+body.light-mode a {
+    color: var(--accent-color-light);
+}
+
+
+/* --- Top Navigation Bar --- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 60px;
+    background-color: var(--secondary-bg-dark);
+    border-bottom: 1px solid var(--border-color-dark);
+}
+body.light-mode .top-nav {
+    background-color: var(--secondary-bg-light);
+    border-bottom-color: var(--border-color-light);
+}
+
+.top-nav .logo a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+body.light-mode .top-nav .logo a {
+    color: var(--text-color-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-links a, .nav-links button {
+    background: none;
+    border: none;
+    color: var(--text-color-dark);
+    cursor: pointer;
+    font-size: 1rem;
+}
+body.light-mode .nav-links a, body.light-mode .nav-links button {
+    color: var(--text-color-light);
+}
+
+#theme-switcher {
+    font-size: 1.5rem;
+}
+
+.language-switcher button {
+    padding: 5px;
+}
+.language-switcher button.active {
+    font-weight: bold;
+    color: var(--accent-color-dark);
+}
+body.light-mode .language-switcher button.active {
+    color: var(--accent-color-light);
+}
+
+/* --- User Popup --- */
+.user-popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    width: 350px;
+    z-index: 1000;
+    background-color: var(--secondary-bg-dark);
+    border: 1px solid var(--border-color-dark);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+body.light-mode .user-popup {
+    background-color: var(--secondary-bg-light);
+    border-color: var(--border-color-light);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.popup-content {
+    padding: 20px;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.tabs {
+    border-bottom: 1px solid var(--border-color-dark);
+}
+body.light-mode .tabs {
+    border-bottom-color: var(--border-color-light);
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    color: var(--text-color-dark);
+    opacity: 0.7;
+    border-bottom: 2px solid transparent;
+}
+body.light-mode .tab-link {
+    color: var(--text-color-light);
+}
+.tab-link.active {
+    opacity: 1;
+    border-bottom-color: var(--accent-color-dark);
+}
+body.light-mode .tab-link.active {
+    border-bottom-color: var(--accent-color-light);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color-dark);
+}
+body.light-mode .close-btn {
+    color: var(--text-color-light);
+}
+
+.tab-content {
+    display: none;
+}
+
+/* --- Forms --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+form h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+form input {
+    padding: 12px;
+    background-color: var(--primary-bg-dark);
+    border: 1px solid var(--border-color-dark);
+    border-radius: 4px;
+    color: var(--text-color-dark);
+}
+body.light-mode form input {
+    background-color: var(--primary-bg-light);
+    border-color: var(--border-color-light);
+    color: var(--text-color-light);
+}
+form button {
+    padding: 12px;
+    background-color: var(--accent-color-dark);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+body.light-mode form button {
+    background-color: var(--accent-color-light);
+    color: #fff;
+}
+form a {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* --- Subscription Plans --- */
+.plans-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.plan-card {
+    border: 1px solid var(--border-color-dark);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+body.light-mode .plan-card {
+    border-color: var(--border-color-light);
+}
+.plan-card h4 { margin: 0 0 10px 0; }
+.plan-card .price { font-size: 1.5rem; font-weight: bold; color: var(--accent-color-dark); }
+body.light-mode .plan-card .price { color: var(--accent-color-light); }
+.plan-card ul { list-style: none; padding: 0; margin: 15px 0; }
+.plan-card li { margin-bottom: 8px; }
+
+/* --- Main Content --- */
+main {
+    padding: 20px;
+}
+#scene-container {
+    width: 100%;
+    height: calc(100vh - 160px); /* Full height minus nav and bottom menu */
+    position: relative;
+    cursor: grab;
+}
+#scene-container:active {
+    cursor: grabbing;
+}
+
+/* --- Ad Container --- */
+.ads-container {
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    background-color: #f0f0f0;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* --- Bottom Export Menu --- */
+.bottom-menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--secondary-bg-dark);
+    border-top: 1px solid var(--border-color-dark);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+}
+body.light-mode .bottom-menu {
+    background-color: var(--secondary-bg-light);
+    border-top-color: var(--border-color-light);
+}
+.bottom-menu select, .bottom-menu input, .bottom-menu button {
+    padding: 8px;
+    background-color: var(--button-bg-dark);
+    color: var(--text-color-dark);
+    border: 1px solid var(--border-color-dark);
+    border-radius: 4px;
+}
+body.light-mode .bottom-menu select,
+body.light-mode .bottom-menu input,
+body.light-mode .bottom-menu button {
+    background-color: var(--button-bg-light);
+    color: var(--text-color-light);
+    border-color: var(--border-color-light);
+}
+.bottom-menu button {
+    cursor: pointer;
+}
+.bottom-menu button:hover {
+    background-color: var(--button-hover-bg-dark);
+}
+body.light-mode .bottom-menu button:hover {
+    background-color: var(--button-hover-bg-light);
+}
+
+/* --- Notifications & Modals --- */
+.export-notification {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-color-dark);
+    color: #000;
+    padding: 15px 25px;
+    border-radius: 8px;
+    z-index: 2000;
+    display: none;
+    font-weight: bold;
+}
+body.light-mode .export-notification {
+    background-color: var(--accent-color-light);
+    color: #fff;
+}
+.video-player-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+/* Additional styles for video player will be needed */
+
+/* --- RTL Support --- */
+body[dir="rtl"] .top-nav {
+    flex-direction: row-reverse;
+}
+body[dir="rtl"] .nav-links {
+    flex-direction: row-reverse;
+}
+body[dir="rtl"] .user-popup {
+    right: auto;
+    left: 20px;
+}
+body[dir="rtl"] .popup-header {
+    flex-direction: row-reverse;
+}
+body[dir="rtl"] .tabs {
+    /* Adjust as needed */
+}
+body[dir="rtl"] form {
+    text-align: right;
+}
+body[dir="rtl"] .bottom-menu {
+    flex-direction: row-reverse;
+}
